@@ -223,9 +223,11 @@ async function main() {
       if (add.status === 0) ok('added the key to your GitHub account as a signing key');
       else problem(`gh ssh-key add failed: ${add.stderr.trim()}`);
     } else {
-      warn('Add this public key on GitHub as a *Signing Key*: https://github.com/settings/ssh/new');
+      // Not confirmed on GitHub: without it every commit shows "Unverified" and main rejects it.
+      problem('Could not confirm the key is on your GitHub account. Add it as a *Signing Key*:');
+      console.log('       https://github.com/settings/ssh/new  (Key type: Signing Key)');
       console.log(`       ${publicKey()}`);
-      if (CHECK && gk.allowed) problems++;
+      console.log('       or: gh auth refresh -h github.com -s admin:ssh_signing_key, then re-run this task.');
     }
     console.log(
       `  Commits show as Verified only if ${email || 'your commit email'} is a verified email on your GitHub account.`
