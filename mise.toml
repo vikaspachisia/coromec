@@ -1,0 +1,51 @@
+# Toolchain for Coromec, managed by mise (https://mise.jdx.dev), following kason-budget's conventions.
+#   mise trust        once, after cloning or changing this file
+#   mise run setup    install dependencies and start the local Medplum stack
+#   mise tasks        list every task
+#
+# Not in mise: Docker (Docker Desktop runs Postgres, Redis and Medplum; see docker-compose.yml).
+# Keep node in step with .nvmrc and "engines" in package.json.
+
+min_version = "2025.1.0"
+
+[tools]
+node = "26.14.0"
+npm = "12.2.3"
+
+[tasks.install]
+description = "Install all workspaces"
+run = "npm install"
+sources = ["package.json", "package-lock.json", "apps/*/package.json", "packages/*/package.json"]
+outputs = ["node_modules/.package-lock.json"]
+
+[tasks."medplum:up"]
+description = "Start the local Medplum stack (API http://localhost:8103, app http://localhost:3000)"
+run = "npm run medplum:up"
+
+[tasks."medplum:down"]
+description = "Stop the local Medplum stack (data is kept)"
+run = "npm run medplum:down"
+
+[tasks.setup]
+description = "First-time setup: install dependencies and start Medplum"
+depends = ["install", "medplum:up"]
+run = "echo Setup done. Next: docs/development-guide.md, 'First run of Medplum'."
+
+[tasks."setup:signing"]
+description = "Set up SSH commit signing for this repository (same as the VS Code task)"
+run = "node tools/setup/git-signing.mjs"
+
+[tasks."dev:web"]
+description = "Participant web app on http://localhost:5173"
+depends = ["install"]
+run = "npm run dev:web"
+
+[tasks.check]
+description = "Lint, format check, typecheck and tests (what CI runs)"
+depends = ["install"]
+run = "npm run check"
+
+[tasks.build]
+description = "Production builds (web app, Bots)"
+depends = ["install"]
+run = "npm run build"

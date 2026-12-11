@@ -1,0 +1,27 @@
+{
+  // Run with Terminal > Run Task (or Ctrl+Shift+P > "Tasks: Run Task").
+  // New developers: run "Setup: git commit signing" once per machine. See docs/development-guide.md.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Setup: git commit signing",
+      "detail": "Create an SSH signing key, configure git to sign every commit, and add the key to GitHub",
+      "type": "process",
+      "command": "node",
+      "args": ["tools/setup/git-signing.mjs"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "focus": true, "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Check: git commit signing",
+      "detail": "Report whether commit signing is set up on this machine (changes nothing)",
+      "type": "process",
+      "command": "node",
+      "args": ["tools/setup/git-signing.mjs", "--check"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "focus": true, "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    }
+  ]
+}

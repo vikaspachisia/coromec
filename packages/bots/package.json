@@ -1,0 +1,23 @@
+{
+  "name": "@coromec/bots",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Coromec Medplum Bots: server-side logic triggered by Subscriptions or schedules.",
+  "type": "module",
+  "scripts": {
+    "build": "node esbuild-script.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@coromec/core": "*"
+  },
+  "devDependencies": {
+    "@medplum/bot-layer": "5.2.19",
+    "@medplum/core": "5.2.19",
+    "@medplum/fhirtypes": "5.2.19",
+    "@medplum/mock": "5.2.19",
+    "esbuild": "0.28.2",
+    "fast-glob": "3.3.3"
+  }
+}

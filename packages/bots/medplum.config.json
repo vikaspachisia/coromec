@@ -1,0 +1,10 @@
+{
+  "bots": [
+    {
+      "name": "hello-coromec",
+      "id": "",
+      "source": "src/hello-coromec.ts",
+      "dist": "dist/hello-coromec.js"
+    }
+  ]
+}
