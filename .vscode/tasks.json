@@ -1,6 +1,6 @@
 {
   // Run with Terminal > Run Task (or Ctrl+Shift+P > "Tasks: Run Task").
-  // New developers: run "Setup: git commit signing" once per machine. See docs/development-guide.md.
+  // New developers: run "Setup: git commit signing" once per machine. See docs/onboarding-guide.md.
   "version": "2.0.0",
   "tasks": [
     {
@@ -22,6 +22,37 @@
       "options": { "cwd": "${workspaceFolder}" },
       "presentation": { "reveal": "always", "focus": true, "panel": "dedicated", "clear": true },
       "problemMatcher": []
+    },
+    {
+      "label": "Medplum: start",
+      "detail": "Start the local Medplum stack (API :8103, app :3000) in Docker",
+      "type": "npm",
+      "script": "medplum:up",
+      "problemMatcher": []
+    },
+    {
+      "label": "Medplum: stop",
+      "detail": "Stop the local Medplum stack (data is kept)",
+      "type": "npm",
+      "script": "medplum:down",
+      "problemMatcher": []
+    },
+    {
+      "label": "Dev: participant web app",
+      "detail": "Vite dev server on http://localhost:5173",
+      "type": "npm",
+      "script": "dev:web",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated" }
+    },
+    {
+      "label": "Check: lint, format, typecheck, tests",
+      "detail": "What CI runs (npm run check)",
+      "type": "npm",
+      "script": "check",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": ["$tsc", "$eslint-stylish"]
     }
   ]
 }

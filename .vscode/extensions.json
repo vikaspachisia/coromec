@@ -1,0 +1,11 @@
+{
+  // VS Code suggests these when the folder is opened. See docs/development-guide.md, "Editor".
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "vitest.explorer",
+    "editorconfig.editorconfig",
+    "ms-azuretools.vscode-docker",
+    "github.vscode-pull-request-github"
+  ]
+}
