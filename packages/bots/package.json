@@ -14,6 +14,7 @@
   },
   "devDependencies": {
     "@medplum/bot-layer": "5.2.19",
+    "@medplum/cli": "5.2.19",
     "@medplum/core": "5.2.19",
     "@medplum/fhirtypes": "5.2.19",
     "@medplum/mock": "5.2.19",

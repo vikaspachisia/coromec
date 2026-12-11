@@ -23,3 +23,12 @@ secrets/
 *.pem
 *.key
 data/
+
+# Azurite (Azure Storage emulator, VS Code extension) writes its state into the workspace folder.
+__azurite_db_*.json
+__blobstorage__/
+__queuestorage__/
+__tablestorage__/
+
+# Medplum CLI Bot config: `medplum bot create` writes each Bot's server-specific id here, so it is per machine.
+packages/bots/medplum.config.json
