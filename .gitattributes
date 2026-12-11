@@ -1,0 +1,6 @@
+# LF everywhere, whatever core.autocrlf says: deploy/ files run in Linux containers, and every tool used here
+# (Node, PowerShell, Docker, VS Code) reads LF files fine on Windows.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary

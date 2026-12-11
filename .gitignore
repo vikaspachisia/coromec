@@ -1,0 +1,25 @@
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+
+# Environment files hold secrets and per-machine settings. Commit only the examples.
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Claude Code's per-machine permissions.
+.claude/settings.local.json
+
+# Never commit certificates, keys or participant data.
+certs/
+secrets/
+*.pem
+*.key
+data/
