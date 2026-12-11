@@ -1,3 +1,4 @@
 # SSH keys allowed to sign commits in this repository, used by `git verify-commit` and `git log --show-signature`.
 # One line per key: <email> namespaces="git" <key type> <public key>
 # Added by the VS Code task "Setup: git commit signing" (tools/setup/git-signing.mjs). Commit your line in a PR.
+vikas.pachisia@gmail.com namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFUwA6Hhjin5WNNJ+zDZ6z3Fv6Rm+qS68XN7Ut7AgXCa
