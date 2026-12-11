@@ -43,3 +43,4 @@ npm run build              # web build + Bot bundles
 - Health data is keyed by the study ID. No PHI in logs, fixtures, browser storage or notifications. Tests use synthetic data. The repo is public, so no secrets.
 - Web tests use `renderWithProviders()` with `MockClient` from `@medplum/mock`; Bot tests call `handler()` with `MockClient`. Only `MEDPLUM_*` and `RECAPTCHA_*` env vars reach the browser (`apps/web/vite.config.ts`).
 - npm 12 runs install scripts only for packages in `allowScripts` (root `package.json`). The warnings about `ssh2` and `cpu-features` from `@medplum/bot-layer` are expected.
+- Commits are signed with SSH keys. `tools/setup/git-signing.mjs` (VS Code task "Setup: git commit signing", `npm run setup:signing`) configures this repository only, and `.github/allowed_signers` lists the contributors' keys.

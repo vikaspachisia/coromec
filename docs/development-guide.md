@@ -27,6 +27,22 @@ npm run medplum:up
 
 `npm install` with npm 12 runs install scripts only for the packages listed in `allowScripts` in `package.json` (currently `esbuild`). It warns that it blocked `ssh2` and `cpu-features`, which come from `@medplum/bot-layer`. That package is used only to list the modules the Bot runtime already provides, so the warning is harmless.
 
+### Commit signing (VS Code task, once per machine)
+
+Every commit must be signed, so it shows as **Verified** on GitHub. In VS Code, run **Terminal > Run Task > Setup: git commit signing** (or `npm run setup:signing`). The task:
+
+1. checks that git has your name and email. The email must be a verified email on your GitHub account.
+2. creates an SSH signing key at `~/.ssh/coromec_signing_ed25519`, or reuses it. If an ssh-agent is running, it offers a passphrase. Without an agent, the key has no passphrase, because VS Code's commit button cannot ask for one.
+3. configures git **for this repository only**: `gpg.format=ssh`, `user.signingkey`, `commit.gpgsign`, `tag.gpgsign`, `gpg.ssh.allowedSignersFile`. On Windows it also sets `gpg.ssh.program` to Windows' own OpenSSH.
+4. adds your public key to `.github/allowed_signers`. Commit that line in your first PR.
+5. signs and verifies a throwaway test commit.
+6. adds the key to your GitHub account as a **Signing Key** through the `gh` CLI. It asks to grant `gh` the `admin:ssh_signing_key` permission, which opens a browser. Without `gh`, it prints the key and the link to add it by hand.
+
+**Check: git commit signing** (`npm run setup:signing -- --check`) reports the state and changes nothing. After your first push, the commit should show **Verified** on GitHub.
+
+To use a passphrase on Windows, start the agent once as administrator, then re-run the task:
+`Get-Service ssh-agent | Set-Service -StartupType Automatic -PassThru | Start-Service`
+
 ### First run of Medplum
 
 1. Wait until `docker compose ps` shows `coromec-medplum-server` as healthy (about a minute the first time, while it creates the database).

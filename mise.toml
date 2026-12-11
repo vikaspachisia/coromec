@@ -31,6 +31,10 @@ description = "First-time setup: install dependencies and start Medplum"
 depends = ["install", "medplum:up"]
 run = "echo Setup done. Next: docs/development-guide.md, 'First run of Medplum'."
 
+[tasks."setup:signing"]
+description = "Set up SSH commit signing for this repository (same as the VS Code task)"
+run = "node tools/setup/git-signing.mjs"
+
 [tasks."dev:web"]
 description = "Participant web app on http://localhost:5173"
 depends = ["install"]

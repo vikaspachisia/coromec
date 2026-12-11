@@ -16,6 +16,7 @@
     "medplum:logs": "docker compose logs -f medplum-server",
     "medplum:psql": "docker exec -it coromec-postgres psql -U medplum -d medplum",
     "dev:web": "npm run dev -w @coromec/web",
+    "setup:signing": "node tools/setup/git-signing.mjs",
     "bots:build": "npm run build -w @coromec/bots",
     "build": "npm run build --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
