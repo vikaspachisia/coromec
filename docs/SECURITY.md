@@ -4,7 +4,7 @@ Coromec collects health data from research participants. This page covers how to
 
 ## Reporting a vulnerability
 
-Do not open a public issue. Email the project lead privately, with the steps to reproduce but no real participant data. (GitHub's private vulnerability reporting is not enabled on this repository yet.)
+Do not open a public issue. Report it privately through GitHub: **Security → Report a vulnerability** on the repository (https://github.com/vikaspachisia/coromec/security/advisories/new). Include the steps to reproduce, but no real participant data. If you can't use GitHub, email the project lead.
 
 ## Security model
 
